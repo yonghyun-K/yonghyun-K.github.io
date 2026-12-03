@@ -106,6 +106,8 @@
     .ann-body li:last-child { margin-bottom: 0; }
     .ann-label { font-weight: 700; color: var(--primary); }
     .ann-sign { font-size: 14.5px; color: var(--text-light); }
+    .ann-hl { font-weight: 700; color: var(--red); background: #fde8e8; border-radius: 3px; padding: 1px 4px; }
+    .ann-new { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--red); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 1px; }
 
     /* One announcement per page, except that pinned ones (upcoming events)
        share the first page. Without JS the body class is never added and every
@@ -205,7 +207,7 @@
           <p><span class="ann-label">Required Materials:</span> Writing materials and calculator.</p>
           <p><span class="ann-label">Exam Coverage:</span></p>
           <ul>
-            <li>Chapter 7-2: Point estimation</li>
+            <li><span class="ann-hl">Chapter 7-2: Point estimation</span><span class="ann-new">Added</span></li>
             <li>Chapter 8-1: Confidence interval for a population mean</li>
             <li>Chapter 8-2: Hypothesis test for a population mean</li>
             <li>Chapter 8-3: Power calculations for a population mean</li>
