@@ -688,7 +688,7 @@
         </tbody>
       </table>
 
-      <h3 style="font-size:15px; margin:28px 0 6px;">LMS Homework</h3>
+      <h3 id="lms-hw" style="font-size:15px; margin:28px 0 6px; scroll-margin-top:70px;">LMS Homework</h3>
       <p style="font-size:13px; color:var(--text-light); margin-bottom:16px;">Assignments originally distributed through the LMS, posted here for convenience.</p>
       <table class="files-table">
         <thead><tr><th style="width:90px;">Homework</th><th>Coverage</th><th style="width:190px;">Files</th></tr></thead>
@@ -764,6 +764,14 @@
     body.classList.add('js-tabs');
 
     function show(id, push) {
+      /* A hash naming something inside a tab (e.g. #lms-hw) opens that tab and scrolls to it. */
+      var target = id && document.getElementById(id);
+      var inner  = target && target.closest ? target.closest('.main-col > .section[id]') : null;
+      if (inner && inner !== target) {
+        show(inner.id, false);
+        target.scrollIntoView();
+        return;
+      }
       var match = panels.some(function (p) { return p.id === id; });
       if (!match) id = panels[0].id;
       panels.forEach(function (p) { p.classList.toggle('is-active', p.id === id); });
